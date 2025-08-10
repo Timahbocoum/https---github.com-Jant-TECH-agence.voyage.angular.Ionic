@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Confirmation</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="confirmation">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Réservation confirmée ✅</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Trajet :</strong> {{ confirmation.reservation.trajet.depart }} ➔ {{ confirmation.reservation.trajet.destination }}</p>
+      <p><strong>Départ :</strong> {{ confirmation.reservation.trajet.heureDepart }}</p>
+      <p><strong>Nombre de places :</strong> {{ confirmation.reservation.nombrePlaces }}</p>
+      <p><strong>Total payé :</strong> {{ confirmation.total }} F CFA</p>
+      <p><strong>Paiement via :</strong> {{ confirmation.moyenPaiement }}</p>
+      <p><strong>Référence :</strong> #{{ codeReservation }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="full" color="primary" routerLink="/home">
+    Retour à l'accueil
+  </ion-button>
+</ion-content>

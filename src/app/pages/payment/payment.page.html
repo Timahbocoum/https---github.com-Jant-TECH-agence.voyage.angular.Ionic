@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Paiement</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/reservation"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="reservation">
+    <ion-card-header>
+      <ion-card-title>Résumé de la réservation</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Trajet :</strong> {{ reservation.trajet.depart }} ➔ {{ reservation.trajet.destination }}</p>
+      <p><strong>Départ :</strong> {{ reservation.trajet.heureDepart }}</p>
+      <p><strong>Nombre de places :</strong> {{ reservation.nombrePlaces }}</p>
+      <p><strong>Prix total :</strong> {{ total }} F CFA</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-radio-group [(ngModel)]="moyenPaiement">
+      <ion-list-header>
+        <ion-label>Moyen de paiement</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-label>Wave</ion-label>
+        <ion-radio slot="start" value="Wave"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Orange Money</ion-label>
+        <ion-radio slot="start" value="OM"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Free Money</ion-label>
+        <ion-radio slot="start" value="Free"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+  </ion-list>
+
+  <ion-button expand="full" color="success" (click)="confirmerPaiement()">
+    Confirmer le paiement
+  </ion-button>
+</ion-content>

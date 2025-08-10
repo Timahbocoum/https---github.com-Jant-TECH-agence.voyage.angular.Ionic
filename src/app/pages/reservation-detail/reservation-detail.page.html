@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Détail de la Réservation</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mes-reservations"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="reservation">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ reservation.trajet.depart }} ➔ {{ reservation.trajet.destination }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Départ :</strong> {{ reservation.trajet.heureDepart }}</p>
+      <p><strong>Nombre de places :</strong> {{ reservation.nombrePlaces }}</p>
+      <p><strong>Référence :</strong> #{{ reservation.reference }}</p>
+      <p><strong>Status :</strong> Confirmée</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="full" color="danger" (click)="annulerReservation()">
+    Annuler la réservation
+  </ion-button>
+</ion-content>

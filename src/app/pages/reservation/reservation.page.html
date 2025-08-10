@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Réservation</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/trajet-detail"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="trajet">
+    <ion-card-header>
+      <ion-card-title>{{ trajet.depart }} ➔ {{ trajet.destination }}</ion-card-title>
+      <ion-card-subtitle>Départ à {{ trajet.heureDepart }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Places disponibles :</strong> {{ trajet.placesDispo }}</p>
+      <p><strong>Prix :</strong> {{ trajet.prix || '3 000 F CFA' }}</p>
+
+      <ion-item>
+        <ion-label>Nombre de places</ion-label>
+        <ion-select [(ngModel)]="nombrePlaces" interface="popover">
+          <ion-select-option *ngFor="let n of placesOptions" [value]="n">{{ n }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="full" color="secondary" (click)="goToPayment()">
+    Continuer vers le paiement
+  </ion-button>
+</ion-content>

@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Détail du Trajet</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/planning"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="trajet">
+    <ion-card-header>
+      <ion-card-title>{{ trajet.depart }} ➔ {{ trajet.destination }}</ion-card-title>
+      <ion-card-subtitle>Départ : {{ trajet.heureDepart }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Date :</strong> {{ trajet.date || 'Demain' }}</p>
+      <p><strong>Places disponibles :</strong> {{ trajet.placesDispo }}</p>
+      <p><strong>Prix :</strong> {{ trajet.prix || '3 000 F CFA' }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="full" color="secondary" (click)="goToReservation()">
+    Réserver ce trajet
+  </ion-button>
+</ion-content>
